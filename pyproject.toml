@@ -47,6 +47,7 @@ include = ["aibrain_usa*"]
 aibrain_usa = ["templates/*.md", "templates/*.toml"]
 
 [project.scripts]
+aibrain-usa = "aibrain_usa:main"
 aibrain_usa = "aibrain_usa:main"
 
 [project.optional-dependencies]

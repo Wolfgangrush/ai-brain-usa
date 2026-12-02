@@ -2,7 +2,7 @@
 usa_court_lookup MCP tool — v0.1.
 
 Resolves a US court name (fuzzy) to structured court info.
-v0.1 covers Federal courts (SCOTUS · 5 circuits · sample districts · bankruptcy · tax).
+v0.1 covers Federal courts (SCOTUS · 13 circuits · sample districts · bankruptcy · tax).
 State court detail deferred to v0.2+.
 
 PROVENANCE: CITED:01-court-hierarchy.md
@@ -36,6 +36,22 @@ _COURT_INFO: dict[USCourt, dict] = {
         "procedural_code": "FRAP + 2d Cir. Local Rules",
         "pecuniary_limit": None,
     },
+    USCourt.FED_CIRCUIT_3: {
+        "name": "U.S. Court of Appeals for the Third Circuit",
+        "location": "Philadelphia, PA",
+        "tier": "appellate",
+        "jurisdiction_class": "appellate (DE, NJ, PA, VI)",
+        "procedural_code": "FRAP + 3d Cir. Local Rules",
+        "pecuniary_limit": None,
+    },
+    USCourt.FED_CIRCUIT_4: {
+        "name": "U.S. Court of Appeals for the Fourth Circuit",
+        "location": "Richmond, VA",
+        "tier": "appellate",
+        "jurisdiction_class": "appellate (MD, NC, SC, VA, WV)",
+        "procedural_code": "FRAP + 4th Cir. Local Rules",
+        "pecuniary_limit": None,
+    },
     USCourt.FED_CIRCUIT_5: {
         "name": "U.S. Court of Appeals for the Fifth Circuit",
         "location": "New Orleans, LA",
@@ -44,12 +60,60 @@ _COURT_INFO: dict[USCourt, dict] = {
         "procedural_code": "FRAP + 5th Cir. Local Rules",
         "pecuniary_limit": None,
     },
+    USCourt.FED_CIRCUIT_6: {
+        "name": "U.S. Court of Appeals for the Sixth Circuit",
+        "location": "Cincinnati, OH",
+        "tier": "appellate",
+        "jurisdiction_class": "appellate (KY, MI, OH, TN)",
+        "procedural_code": "FRAP + 6th Cir. Local Rules",
+        "pecuniary_limit": None,
+    },
+    USCourt.FED_CIRCUIT_7: {
+        "name": "U.S. Court of Appeals for the Seventh Circuit",
+        "location": "Chicago, IL",
+        "tier": "appellate",
+        "jurisdiction_class": "appellate (IL, IN, WI)",
+        "procedural_code": "FRAP + 7th Cir. Local Rules",
+        "pecuniary_limit": None,
+    },
+    USCourt.FED_CIRCUIT_8: {
+        "name": "U.S. Court of Appeals for the Eighth Circuit",
+        "location": "St. Louis, MO",
+        "tier": "appellate",
+        "jurisdiction_class": "appellate (AR, IA, MN, MO, NE, ND, SD)",
+        "procedural_code": "FRAP + 8th Cir. Local Rules",
+        "pecuniary_limit": None,
+    },
     USCourt.FED_CIRCUIT_9: {
         "name": "U.S. Court of Appeals for the Ninth Circuit",
         "location": "San Francisco, CA",
         "tier": "appellate",
         "jurisdiction_class": "appellate (CA, OR, WA, AZ, NV, ID, MT, AK, HI, GU, MP)",
         "procedural_code": "FRAP + 9th Cir. Local Rules",
+        "pecuniary_limit": None,
+    },
+    USCourt.FED_CIRCUIT_10: {
+        "name": "U.S. Court of Appeals for the Tenth Circuit",
+        "location": "Denver, CO",
+        "tier": "appellate",
+        "jurisdiction_class": "appellate (CO, KS, NM, OK, UT, WY)",
+        "procedural_code": "FRAP + 10th Cir. Local Rules",
+        "pecuniary_limit": None,
+    },
+    USCourt.FED_CIRCUIT_11: {
+        "name": "U.S. Court of Appeals for the Eleventh Circuit",
+        "location": "Atlanta, GA",
+        "tier": "appellate",
+        "jurisdiction_class": "appellate (AL, FL, GA)",
+        "procedural_code": "FRAP + 11th Cir. Local Rules",
+        "pecuniary_limit": None,
+    },
+    USCourt.FED_CIRCUIT_DC: {
+        "name": "U.S. Court of Appeals for the D.C. Circuit",
+        "location": "Washington, D.C.",
+        "tier": "appellate",
+        "jurisdiction_class": "appellate (District of Columbia + federal administrative agency review)",
+        "procedural_code": "FRAP + D.C. Cir. Local Rules",
         "pecuniary_limit": None,
     },
     USCourt.FED_CIRCUIT_FEDERAL: {

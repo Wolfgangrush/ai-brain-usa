@@ -14,7 +14,7 @@ PROVENANCE: CITED:13-citation-format-primary.md
 import re
 
 _CASE_PATTERN = re.compile(
-    r"^(?P<name>.+?\s+v\.\s+.+?),?\s+"
+    r"^(?:(?P<name>.+?\s+v\.\s+.+?),?\s+)?"
     r"(?P<vol>\d+)\s+"
     r"(?P<reporter>U\.S\.|S\.\s*Ct\.|F\.\d?d|F\.\s*Supp\.\s*\d?d?|F\.4th|P\.\d?d|A\.\d?d|So\.\s*\d?d|N\.E\.\d?d|N\.W\.\d?d|P\.\d?d)\s+"
     r"(?P<page>\d+)"

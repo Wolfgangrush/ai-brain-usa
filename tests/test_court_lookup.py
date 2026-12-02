@@ -55,3 +55,39 @@ def test_fuzzy_match_returns_none_for_empty():
 
 def test_fuzzy_match_returns_none_for_nonsense():
     assert _fuzzy_match_court("xyzzy123") is None
+
+
+def test_all_13_federal_circuits_have_metadata():
+    from aibrain_usa.core.ontology import USCourt
+    from aibrain_usa.mcp_tools.usa_court_lookup import _COURT_INFO
+
+    circuit_enums = [c for c in USCourt if c.name.startswith("FED_CIRCUIT_")]
+    assert len(circuit_enums) == 13
+    for court in circuit_enums:
+        assert court in _COURT_INFO, f"Missing _COURT_INFO entry for {court.name}"
+        info = _COURT_INFO[court]
+        for field in ("name", "location", "tier", "jurisdiction_class", "procedural_code"):
+            assert info.get(field), f"Missing {field} for {court.name}"
+        assert info["tier"] == "appellate"
+
+    for query in (
+        "first circuit",
+        "second circuit",
+        "third circuit",
+        "fourth circuit",
+        "fifth circuit",
+        "sixth circuit",
+        "seventh circuit",
+        "eighth circuit",
+        "ninth circuit",
+        "tenth circuit",
+        "eleventh circuit",
+        "d.c. circuit",
+        "federal circuit",
+    ):
+        res = usa_court_lookup(query)
+        assert res["found"] is True, query
+        assert res.get("name"), query
+        assert res.get("location"), query
+        assert res.get("jurisdiction_class"), query
+        assert res.get("procedural_code"), query

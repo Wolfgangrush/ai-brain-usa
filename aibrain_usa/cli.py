@@ -46,15 +46,39 @@ def cmd_init(args):
 
 
 def cmd_mine(args):
-    print("mine:", args.dir)
+    from .config import BrainConfig
+    from .miner import mine
+
+    palace_path = getattr(args, "palace", None) or BrainConfig().palace_path
+    mine(
+        project_dir=args.dir,
+        palace_path=palace_path,
+        wing_override=getattr(args, "wing", None),
+        limit=getattr(args, "limit", 0),
+        dry_run=getattr(args, "dry_run", False),
+    )
 
 
 def cmd_search(args):
-    print("search:", args.query)
+    from .config import BrainConfig
+    from .searcher import search
+
+    palace_path = getattr(args, "palace", None) or BrainConfig().palace_path
+    search(
+        query=args.query,
+        palace_path=palace_path,
+        wing=getattr(args, "wing", None),
+        room=getattr(args, "room", None),
+        n_results=getattr(args, "results", 5),
+    )
 
 
 def cmd_status(args):
-    print("status: not yet implemented")
+    from .config import BrainConfig
+    from .miner import status
+
+    palace_path = getattr(args, "palace", None) or BrainConfig().palace_path
+    status(palace_path=palace_path)
 
 
 def cmd_court(args):

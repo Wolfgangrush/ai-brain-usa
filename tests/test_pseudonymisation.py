@@ -124,3 +124,30 @@ def test_no_collateral_damage_on_legal_terms():
     assert "[PERSON_" not in clean
     assert "CPC" in clean
     assert "IPC" in clean
+
+
+def test_usd_dollar_sign_amounts_redacted():
+    gw = PseudonymisationGateway()
+    original = "Damages are $50,000, punitive claim is $1,500,000.25, and fee is $500."
+    clean, token_map = gw.sanitize(original)
+    assert "50,000" not in clean
+    assert "1,500,000.25" not in clean
+    assert "$500" not in clean
+    assert "[USD_AMOUNT_1]" in clean
+    assert "[USD_AMOUNT_2]" in clean
+    assert "[USD_AMOUNT_3]" in clean
+    assert gw.desanitize(clean, token_map) == original
+
+
+def test_usd_unformatted_dollar_amount_redacted():
+    gw = PseudonymisationGateway()
+    clean, _ = gw.sanitize("Retainer is $50000.")
+    assert "50000" not in clean
+    assert "[USD_AMOUNT_1]" in clean
+    assert "[ZIP_" not in clean
+
+
+def test_is_safe_for_cloud_detects_dollar_sign_usd():
+    safe, detected = PseudonymisationGateway.is_safe_for_cloud("Settlement offer of $75,000")
+    assert safe is False
+    assert "USD_AMOUNT" in detected

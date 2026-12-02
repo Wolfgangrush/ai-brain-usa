@@ -70,3 +70,43 @@ def test_non_string_input():
 def test_empty_string():
     result = usa_citation_validator("")
     assert result["valid"] is False
+
+
+def test_scotus_case_without_party_names():
+    result = usa_citation_validator("347 U.S. 483")
+    assert result["valid"] is True
+    assert result["format"] == "SCOTUS"
+    assert result["volume"] == 347
+    assert result["reporter"] == "U.S."
+    assert result["page"] == 483
+
+
+def test_scotus_case_without_party_names_with_year():
+    result = usa_citation_validator("410 U.S. 113 (1973)")
+    assert result["valid"] is True
+    assert result["format"] == "SCOTUS"
+    assert result["volume"] == 410
+    assert result["page"] == 113
+    assert result["year"] == 1973
+
+
+def test_circuit_case_without_party_names():
+    result = usa_citation_validator("543 F.3d 100 (9th Cir. 2008)")
+    assert result["valid"] is True
+    assert result["format"] == "FED_CIRCUIT"
+    assert result["volume"] == 543
+    assert result["reporter"] == "F.3d"
+    assert result["page"] == 100
+    assert result["court"] == "9th Cir."
+    assert result["year"] == 2008
+
+
+def test_citation_agent_validates_extracted_citation():
+    from aibrain_usa.agents.citation_agent import handle
+
+    out = handle("validate Heintz v. Jenkins, 514 U.S. 291")
+    assert out["extracted"] == "514 U.S. 291"
+    assert out["result"]["valid"] is True
+    assert out["result"]["format"] == "SCOTUS"
+    assert out["result"]["volume"] == 514
+    assert out["result"]["page"] == 291

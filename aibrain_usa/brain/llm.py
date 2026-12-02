@@ -219,7 +219,7 @@ def _read_provider_config():
     try:
         from aibrain_usa.config import BrainConfig
 
-        file_cfg = getattr(BrainConfig(), "_file_config", None) or {}
+        file_cfg = BrainConfig().load_config_file() or {}
     except Exception:
         return "", "", ""
     return (

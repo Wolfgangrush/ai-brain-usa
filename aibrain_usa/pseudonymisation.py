@@ -130,9 +130,9 @@ EIN_RE = re.compile(r"\bEIN[\s:#]*\d{2}-\d{7}\b", re.IGNORECASE)
 # US phone: +1 prefix or 10-digit US format
 US_PHONE_RE = re.compile(r"(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b")
 
-# USD amounts: $ (after disambiguating from other currencies)
+# USD amounts: $, US$, or USD (after disambiguating from other currencies)
 USD_AMOUNT_RE = re.compile(
-    r"\(?-?\s?(?:US\$|USD)\s?-?\d{1,3}(?:,\d{3})*(?:\.\d+)?\)?",
+    r"\(?-?(?:US\$|USD|\$)\s?-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\)?",
     re.IGNORECASE,
 )
 

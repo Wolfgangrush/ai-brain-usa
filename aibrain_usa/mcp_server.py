@@ -106,7 +106,9 @@ def handle_request(request: dict) -> dict:
         return {
             "jsonrpc": "2.0",
             "id": req_id,
-            "result": {"tools": list(TOOL_SCHEMAS.values())},
+            "result": {
+                "tools": [{"name": name, **schema} for name, schema in TOOL_SCHEMAS.items()]
+            },
         }
 
     if method == "tools/call":

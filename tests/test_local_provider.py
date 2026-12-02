@@ -445,3 +445,36 @@ def test_force_cloud_env_var_is_the_only_way_to_override_local(monkeypatch):
 
     assert llm_mod.complete("sys", "user") == "cloud-answer"
     assert called["cloud"] is True
+
+
+def test_read_provider_config_loads_from_config_file(tmp_path, monkeypatch):
+    """_read_provider_config() must load ai_provider from BrainConfig().load_config_file()."""
+    cfg_dir = tmp_path / ".aibrain-usa"
+    cfg_dir.mkdir()
+    (cfg_dir / "config.json").write_text(
+        json.dumps(
+            {
+                "ai_provider": "ollama",
+                "ollama_host": "http://localhost:11434",
+                "ollama_model": "qwen3:14b",
+            }
+        )
+    )
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
+    monkeypatch.delenv("AIBRAIN_FORCE_CLOUD", raising=False)
+
+    assert llm._read_provider_config() == ("ollama", "http://localhost:11434", "qwen3:14b")
+
+    captured = {}
+
+    def fake_urlopen(req, *a, **k):
+        captured["url"] = req.full_url
+        captured["body"] = json.loads(req.data.decode("utf-8"))
+        return _FakeResp(_ollama_reply("local ok"))
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", fake_urlopen)
+    out = llm.complete("sys", "hi")
+    assert captured["url"] == "http://localhost:11434/api/chat"
+    assert captured["body"]["model"] == "qwen3:14b"
+    assert out == "local ok"

@@ -1,4 +1,4 @@
-# 🍎 Mac Install Guide — AI Brain India
+# 🍎 Mac Install Guide — AI Brain USA
 
 Total time: ~10 minutes. macOS already has Python; you mostly just install the tool.
 
@@ -44,12 +44,12 @@ OR install from the official installer at https://www.python.org/downloads/macos
 
 ---
 
-## Step 2 — Install AI Brain India (2 minutes)
+## Step 2 — Install AI Brain USA (2 minutes)
 
 In Terminal, paste:
 
 ```
-pip3 install git+https://github.com/Wolfgangrush/ai-brain-india.git
+pip3 install git+https://github.com/Wolfgangrush/ai-brain-usa.git
 ```
 
 Wait 1-2 minutes for the download + install (~200 MB).
@@ -79,7 +79,7 @@ Wait for the installer prompt, click Install, wait 5 minutes. Then re-run Step 2
 
 ### Option A — Local Ollama (recommended for client work)
 
-**Privacy: perfect. Cost: ₹0 forever.**
+**Privacy: perfect. Cost: $0 forever.**
 
 ```
 brew install ollama
@@ -113,9 +113,9 @@ aibrain-usa
 
 Try:
 ```
-> tell me about Bombay HC
-> validate AIR 1973 SC 1461
-> check this language: "Best advocate in Mumbai"
+> tell me about the Ninth Circuit's en banc procedure
+> validate 410 U.S. 113 (1973)
+> check this firm slogan: "Aggressive injury lawyer · best in California"
 ```
 
 ---
@@ -156,12 +156,12 @@ source ~/.zshrc
 ### "pip3 not found"
 Use:
 ```
-python3 -m pip install git+https://github.com/Wolfgangrush/ai-brain-india.git
+python3 -m pip install git+https://github.com/Wolfgangrush/ai-brain-usa.git
 ```
 
 ### Permission errors during pip install
 Either:
-- Use `--user` flag: `pip3 install --user git+https://github.com/Wolfgangrush/ai-brain-india.git`
+- Use `--user` flag: `pip3 install --user git+https://github.com/Wolfgangrush/ai-brain-usa.git`
 - OR use Homebrew Python (which doesn't need sudo): `brew install python@3.12` then re-run pip install
 
 ### "SSL: CERTIFICATE_VERIFY_FAILED"
@@ -180,4 +180,4 @@ This is expected for first-run indexing. Subsequent operations are fast. If it s
 
 Go to [GETTING_STARTED.md](GETTING_STARTED.md) for the tour.
 
-Issues: https://github.com/Wolfgangrush/ai-brain-india/issues
+Issues: https://github.com/Wolfgangrush/ai-brain-usa/issues
