@@ -23,10 +23,14 @@ def cmd_update(args):
     print("\n  Updating firm code from upstream…")
     print(f"  Source: {REPO_URL}")
     print("  Your matter data + your project CLAUDE.md will NOT be touched.\n")
-    cmd = [sys.executable, "-m", "pip", "install", "--upgrade", REPO_URL]
-    if getattr(args, "quiet", False):
-        cmd.insert(-1, "--quiet")
-    rc = subprocess.call(cmd)
+    # A plain `--upgrade` is a no-op when the version number is unchanged, so first
+    # force-reinstall the package code (dependencies kept), then a normal install
+    # picks up any newly required dependency.
+    quiet = ["--quiet"] if getattr(args, "quiet", False) else []
+    pip = [sys.executable, "-m", "pip", "install"]
+    rc = subprocess.call(pip + quiet + ["--upgrade", "--force-reinstall", "--no-deps", REPO_URL])
+    if rc == 0:
+        rc = subprocess.call(pip + quiet + [REPO_URL])
     if rc == 0:
         print("\n  ✅ Firm updated. Restart any open session.")
     else:
