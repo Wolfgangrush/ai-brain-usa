@@ -3,15 +3,18 @@
 License/attribution
 -------------------
 Open US Law dataset by Vaquill AI
-(https://huggingface.co/datasets/vaquill/open-us-law), CC-BY-4.0.
+(https://huggingface.co/datasets/vaquill/open-us-law), licensed
+CC BY-NC 4.0 (non-commercial) by Vaquill AI.
 
-The fetched data is redistributed in this local SQLite database under the same
-CC-BY-4.0 terms. Re-verify every result against the official government source
-before relying on it — the recorded ``source_url`` is dataset provenance and
-may be absent or point to a non-government mirror. ``act_status`` is
-``"in_force"`` for refreshed rows; any other value (e.g. ``"snapshot"``,
-``"repealed"``, ``"reserved"``, ``"transferred"``, ``"renumbered"``) carries
-unknown good-law status. Tier-2 currency is not uniform.
+This script downloads the dataset from Hugging Face directly onto the user's
+machine; no part of it is included in or distributed with this repository, and
+the user obtains it from Vaquill AI under Vaquill AI's terms. Re-verify every
+result against the official government source before relying on it — the
+recorded ``source_url`` is dataset provenance and may be absent or point to a
+non-government mirror. ``act_status`` is ``"in_force"`` for refreshed rows;
+any other value (e.g. ``"snapshot"``, ``"repealed"``, ``"reserved"``,
+``"transferred"``, ``"renumbered"``) carries unknown good-law status. Tier-2
+currency is not uniform.
 
 Usage
 -----
@@ -38,6 +41,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 DATASET_ID = "vaquill/open-us-law"
+# Set True in an edition sold to paying users.
+REQUIRE_COMMERCIAL_LICENCE = False
 
 
 def _allowed_roots() -> tuple[Path, ...]:
@@ -228,13 +233,14 @@ def build_db(
 
             manifest_entries: list[tuple] = [
                 ("dataset", DATASET_ID),
-                ("license", "CC-BY-4.0"),
+                ("license", "CC-BY-NC-4.0"),
                 ("mode", mode),
                 ("fetched_at", fetched_at),
                 (
                     "attribution",
                     "Open US Law dataset by Vaquill AI "
-                    "(huggingface.co/datasets/vaquill/open-us-law), CC-BY-4.0",
+                    "(huggingface.co/datasets/vaquill/open-us-law), "
+                    "CC BY-NC 4.0 (non-commercial)",
                 ),
             ]
             for coll, count in counts.items():
@@ -413,6 +419,15 @@ def main(argv=None) -> int:
     )
 
     args = parser.parse_args(argv)
+
+    if REQUIRE_COMMERCIAL_LICENCE and os.environ.get("VAQUILL_COMMERCIAL_LICENCE") != "yes":
+        print(
+            "vaquill/open-us-law is licensed CC BY-NC 4.0 (non-commercial); "
+            "this edition needs a commercial licence from Vaquill AI. "
+            "Set VAQUILL_COMMERCIAL_LICENCE=yes only once that licence is held.",
+            file=sys.stderr,
+        )
+        return 3
 
     sample_n = 100
     if args.full:
