@@ -384,6 +384,31 @@ All firms migrated to the central [drafting-agents-core](https://github.com/Wolf
 
 ---
 
+## 📦 Third-party data: Open US Law (Vaquill AI)
+
+The MIT License in this repository covers only the code and documentation in this
+repository.
+
+The optional statute lookup is built by `scripts/fetch_open_us_law.py`, which downloads
+the "Open US Law" dataset by Vaquill AI from Hugging Face
+(https://huggingface.co/datasets/vaquill/open-us-law) onto your own machine. The dataset
+is not included in or distributed with this repository. The test suite contains four short
+sample rows in the dataset's column layout, holding public-domain statute text.
+
+The dataset is not covered by the MIT License. As of 22 December 2026, its Hugging Face
+page lists its licence as CC BY-NC 4.0 (Creative Commons Attribution-NonCommercial 4.0)
+and describes it as free for non-commercial use. Access is gated: you must accept Vaquill
+AI's terms on Hugging Face before the script can download it.
+
+If you run the script, you obtain the dataset directly from Vaquill AI under Vaquill AI's
+terms, and you are responsible for complying with them. Commercial use is not permitted
+under CC BY-NC 4.0 without separate permission from Vaquill AI. Check the dataset page for
+the current terms before you download or use the data.
+
+Verify every result against the official government source before relying on it.
+
+---
+
 ## ⚠️ Disclaimer
 
 This tool helps you organize your practice. It does **NOT** give legal advice. It does **NOT** replace your professional judgment. It does **NOT** solicit work on your behalf. ABA Rule 7 advertising firewall is built in but **YOU** remain responsible for compliance with all state bar conduct rules, ABA Model Rules adopted by your state, state UPL statutes, federal sectoral law (HIPAA · GLBA · FERPA · COPPA), CCPA + state-privacy laws, and any state-bar advisory opinions on AI tool use.
