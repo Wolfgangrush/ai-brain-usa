@@ -1,11 +1,11 @@
 """Stdlib-only runtime query layer over the local SQLite FTS5 database of US
 primary law built by ``scripts/fetch_open_us_law.py`` from the HuggingFace
-dataset ``vaquill/open-us-law`` (CC-BY-4.0, attribution Vaquill AI).
+dataset ``vaquill/open-us-law`` (CC BY-NC 4.0 (non-commercial), attribution Vaquill AI).
 
 Two-tier architecture:
   Tier-1 = curated ``_statute_corpus`` digests (STATUS: VERIFIED, hand-shaped).
-  Tier-2 = full-text statutory lookup served by this module (CC-BY-4.0,
-           Vaquill AI). Currency is NOT uniform: ``act_status='snapshot'``
+  Tier-2 = full-text statutory lookup served by this module (CC BY-NC 4.0
+           (non-commercial), Vaquill AI). Currency is NOT uniform: ``act_status='snapshot'``
            rows are unrefreshed captures with good-law status unknown. The
            Tier-1 STATUS: VERIFIED discipline does NOT transfer to Tier-2.
 """
@@ -23,7 +23,7 @@ from typing import Any
 
 DISCLAIMER = (
     "Tier-2 full-text statutory layer sourced from vaquill/open-us-law "
-    "(HuggingFace), CC-BY-4.0, attribution Vaquill AI. Currency is NOT "
+    "(HuggingFace), CC BY-NC 4.0 (non-commercial), attribution Vaquill AI. Currency is NOT "
     "uniform: act_status='snapshot' rows are unrefreshed captures with "
     "good-law status unknown. Every section MUST be re-verified against "
     "its source_url / the official government source before use in any "
@@ -201,7 +201,7 @@ def _build_parser() -> argparse.ArgumentParser:
         prog="aibrain_usa.tier2_statutes",
         description=(
             "Tier-2 full-text lookup over the local SQLite FTS5 copy of "
-            "vaquill/open-us-law (CC-BY-4.0, Vaquill AI). Read-only."
+            "vaquill/open-us-law (CC BY-NC 4.0 (non-commercial), Vaquill AI). Read-only."
         ),
     )
     parser.add_argument("query", nargs="?", default=None, help="Free-text FTS5 query (sanitized).")
