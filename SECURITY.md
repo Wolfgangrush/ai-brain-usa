@@ -6,7 +6,7 @@ If you discover a security vulnerability in AI Brain — USA, please report it v
 
 https://github.com/Wolfgangrush/ai-brain-usa/security/advisories/new
 
-Or via private email to: advrushikeshravindramahajan@gmail.com (private channel — please do NOT post vulnerabilities to public GitHub Issues).
+Or via private email to: wolfgangrush@gmail.com (private channel — please do NOT post vulnerabilities to public GitHub Issues).
 
 Please include:
 - A description of the vulnerability
