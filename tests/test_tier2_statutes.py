@@ -5,7 +5,7 @@ must satisfy these tests; the tests are never edited to fit the implementation.
 
 Architecture under test:
   Tier-1 = curated ``_statute_corpus`` digests (STATUS: VERIFIED, hand-shaped).
-  Tier-2 = ``vaquill/open-us-law`` full-text lookup (CC-BY-4.0), fetched into
+  Tier-2 = ``vaquill/open-us-law`` full-text lookup (CC BY-NC 4.0 (non-commercial)), fetched into
            a local SQLite FTS5 database by ``scripts/fetch_open_us_law.py`` and
            queried by ``aibrain_usa.tier2_statutes`` (stdlib only at runtime).
 """
@@ -177,7 +177,7 @@ class TestFetcherContract:
         assert db_path.exists()
         stats = tier2.stats()
         assert stats["dataset"] == "vaquill/open-us-law"
-        assert stats["license"] == "CC-BY-4.0"
+        assert stats["license"] == "CC-BY-NC-4.0"
         assert stats["mode"] == "test"
         assert stats["fetched_at"] == "2026-08-05T03:30:00Z"
         assert int(stats["rows_statutes"]) == 3
@@ -259,7 +259,7 @@ class TestCurrencyDiscipline:
 
     def test_module_disclaimer(self):
         low = DISCLAIMER.lower()
-        assert "cc-by-4.0" in low
+        assert "cc by-nc 4.0 (non-commercial)" in low
         assert "vaquill" in low
         assert "verif" in low
 

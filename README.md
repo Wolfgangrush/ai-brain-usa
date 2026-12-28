@@ -328,7 +328,7 @@ Review the diff and merge what you want into your own `CLAUDE.md`.
 - **v0.2 — knowledge layer** *(shipped 2026-05-29)* — **23 Tier-1 federal-first statute digests** in `_statute_corpus/` (FRCP · FRE · FRCrP · FRAP · 28 USC · SCOTUS Rules · Constitution + Bill of Rights · APA post-*Loper Bright* · Title 11 Bankruptcy Code · UCC Arts 1/2/9 · Sherman+Clayton+FTC antitrust · FAA · CFAA · IP consolidated (Lanham/Copyright/Patent) · Securities Act 1933 + Exchange Act 1934 · SOX · Dodd-Frank · DGCL · FCPA · Title VII+ADA+ADEA+FMLA+PWFA · ERISA+FLSA · CISG · ABA Model Rules). Doctrinal currency anchored through 2024-2026 SCOTUS. *(Note: this package does not bundle drafting templates in `_drafting_data/`; `drafting_agent` routes requests to the external `draft-with-docx` skill.)*
 - **v0.1.1 — Pseudonymisation Gateway** *(shipped 2026-05-29)* — internalised at `aibrain_usa/pseudonymisation.py`; sanitises PII before any cloud-LLM call. Standalone source at [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway).
 - **v0.2 — frontend / UX layer** *(in progress)* — matter dashboard · citation deep-parse · ABA Formal Opinion 512 compliance dashboard · state-procedural modules for CA · TX · NY · FL · IL · DE (6-state launch wave)
-- **v0.3 (early) — Tier-2 full-text statutory layer** *(in progress)* — full-text lookup across **2.04M statute sections + 7.7k constitution sections** (50 states + DC + PR + US Code) via the open [Open US Law](https://huggingface.co/datasets/vaquill/open-us-law) dataset by **Vaquill AI** (CC-BY-4.0; scrapers Apache-2.0; US primary law itself is public domain per *Georgia v. Public.Resource.Org*, 590 U.S. 255 (2020)). Fetched locally at install time (`python scripts/fetch_open_us_law.py --full`) into a SQLite FTS5 database — **never committed to the repo, never sent to any cloud**. Queried by the stdlib-only `aibrain_usa/tier2_statutes.py`. ⚠️ Currency is not uniform: rows marked `act_status="snapshot"` are unrefreshed captures with good-law status unknown — every Tier-2 section must be re-verified at the official government source (the recorded `source_url` is provenance, not necessarily official) before use in any filing; the Tier-1 digests' STATUS: VERIFIED discipline does not transfer.
+- **v0.3 (early) — Tier-2 full-text statutory layer** *(in progress)* — full-text lookup across **2.04M statute sections + 7.7k constitution sections** (50 states + DC + PR + US Code) via the [Open US Law](https://huggingface.co/datasets/vaquill/open-us-law) dataset by **Vaquill AI** (CC BY-NC 4.0, non-commercial — not covered by this repository's licence; scrapers Apache-2.0; US primary law itself is public domain per *Georgia v. Public.Resource.Org*, 590 U.S. 255 (2020)). Fetched locally at install time (`python scripts/fetch_open_us_law.py --full`) into a SQLite FTS5 database — **never committed to the repo, never sent to any cloud**. Queried by the stdlib-only `aibrain_usa/tier2_statutes.py`. ⚠️ Currency is not uniform: rows marked `act_status="snapshot"` are unrefreshed captures with good-law status unknown — every Tier-2 section must be re-verified at the official government source (the recorded `source_url` is provenance, not necessarily official) before use in any filing; the Tier-1 digests' STATUS: VERIFIED discipline does not transfer.
 - **v0.3** *(following milestone)* — **firm mode** for multi-attorney practices · role/permission · matter assignment · conflict-check · trust-account compliance (state IOLTA rules) · ABA Model Rule 5.1 supervisory framework · per-state procedural depth wave 2 · sectoral specialist annexes (tax code procedural · environmental NEPA/CERCLA · immigration INA · HIPAA covered-entity rules · GLBA/BSA/OFAC sanctions · trade Title 19 · ITC § 337)
 - **v0.4+** — CourtListener / Justia / PACER cross-reference · 50-state procedural depth wave 3 · Apple EventKit native · CalDAV bidirectional sync · multi-state matter handling (federal + state + tribal)
 
@@ -381,6 +381,31 @@ All firms migrated to the central [drafting-agents-core](https://github.com/Wolf
 - **Engine — all architectural credit:** [MemPalace](https://github.com/MemPalace/mempalace) — the highest-scoring open-source AI memory system ever benchmarked (96.6% LongMemEval R@5), MIT-licensed. Downstream fork of MemPalace 3.0.0. All architectural credit to the MemPalace Contributors.
 - **Publisher:** [wolfgang_rush](https://github.com/Wolfgangrush) — an Indian advocate (High Courts of India, India). MIT-licensed legal-tech publisher.
 - **Inspired by:** every US solo attorney who's worked late on a federal motion-to-dismiss reply brief due Monday 9 AM.
+
+---
+
+## 📦 Third-party data: Open US Law (Vaquill AI)
+
+The MIT License in this repository covers only the code and documentation in this
+repository.
+
+The optional statute lookup is built by `scripts/fetch_open_us_law.py`, which downloads
+the "Open US Law" dataset by Vaquill AI from Hugging Face
+(https://huggingface.co/datasets/vaquill/open-us-law) onto your own machine. The dataset
+is not included in or distributed with this repository. The test suite contains four short
+sample rows in the dataset's column layout, holding public-domain statute text.
+
+The dataset is not covered by the MIT License. As of 22 December 2026, its Hugging Face
+page lists its licence as CC BY-NC 4.0 (Creative Commons Attribution-NonCommercial 4.0)
+and describes it as free for non-commercial use. Access is gated: you must accept Vaquill
+AI's terms on Hugging Face before the script can download it.
+
+If you run the script, you obtain the dataset directly from Vaquill AI under Vaquill AI's
+terms, and you are responsible for complying with them. Commercial use is not permitted
+under CC BY-NC 4.0 without separate permission from Vaquill AI. Check the dataset page for
+the current terms before you download or use the data.
+
+Verify every result against the official government source before relying on it.
 
 ---
 

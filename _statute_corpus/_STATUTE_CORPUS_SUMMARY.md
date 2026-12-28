@@ -72,7 +72,7 @@ All digests cite primary sources at the United States Government Publishing Offi
 
 ## Tier-2 full-text layer (companion to this corpus)
 
-The 23 digests above are Tier-1: curated, verbatim-excerpted, STATUS: VERIFIED at compilation. Since 2026-08 the firm also carries a **Tier-2 full-text statutory lookup** — the complete text of 50-state + DC + PR statutory codes, state constitutions, and the US Code (2.04M+ sections) sourced from the open **Open US Law** dataset by Vaquill AI (HuggingFace `vaquill/open-us-law`, CC-BY-4.0; US primary law itself is public domain per *Georgia v. Public.Resource.Org*, 590 U.S. 255 (2020)).
+The 23 digests above are Tier-1: curated, verbatim-excerpted, STATUS: VERIFIED at compilation. Since 2026-08 the firm also carries a **Tier-2 full-text statutory lookup** — the complete text of 50-state + DC + PR statutory codes, state constitutions, and the US Code (2.04M+ sections) sourced from the open **Open US Law** dataset by Vaquill AI (HuggingFace `vaquill/open-us-law`, CC BY-NC 4.0 (non-commercial), downloaded by the user and not distributed with this repository; US primary law itself is public domain per *Georgia v. Public.Resource.Org*, 590 U.S. 255 (2020)).
 
 - Built locally by `scripts/fetch_open_us_law.py` into `_tier2_open_us_law/open_us_law.sqlite3` (gitignored — fetched, never committed).
 - Queried by `aibrain_usa/tier2_statutes.py` (stdlib-only; exact-citation lookup + FTS5 full-text search).
