@@ -66,3 +66,4 @@ quote-style = "double"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-p no:huggingface_hub"
