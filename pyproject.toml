@@ -32,6 +32,7 @@ classifiers = [
 ]
 dependencies = [
     "chromadb>=0.4.0",
+    "tokenizers<1",  # chromadb 1.5.x default embedder calls Tokenizer.enable_truncation, removed in tokenizers 1.0.0
     "pyyaml>=6.0",
 ]
 
@@ -66,4 +67,6 @@ quote-style = "double"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# huggingface_hub>=2 registers a pytest plugin that imports it at startup;
+# keep it off so the Tier-2 stdlib-only isolation test checks our code, not pytest.
 addopts = "-p no:huggingface_hub"
